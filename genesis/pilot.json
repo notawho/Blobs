@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "ticks": 600,
+  "initialPopulation": 100,
+  "finalPopulation": 94,
+  "descendantBirths": 5,
+  "maxGeneration": 1,
+  "plants": 1542,
+  "elapsedMs": 3837,
+  "checks": [
+    "Same seed produces identical state after 47 ticks",
+    "JSON checkpoint resumes exact state across sampling boundaries",
+    "Population count matches live slots",
+    "Reproduction records a parent and next generation",
+    "Mutation-disabled offspring inherits genome exactly",
+    "Birth does not create stored energy",
+    "Mutation changes inherited genome for test seed",
+    "Terminal individual record is retained",
+    "Extinction does not silently reseed"
+  ]
+}
