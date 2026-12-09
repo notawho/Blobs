@@ -1,7 +1,7 @@
 # Blobs — Work status
 
 Last updated: 2026-12-09
-Stage: Phase 0 — planning / engine evaluation
+Stage: Phase 1 — Genesis prototype (provisional engine selection)
 Working name: Blobs (Bimbles is another shortlisted option; branding not finalized).
 
 ## Completed
@@ -16,12 +16,12 @@ Working name: Blobs (Bimbles is another shortlisted option; branding not finaliz
 - [ ] Source-code audit and current licence verification.
 - [ ] Install/run candidate engines and benchmark on comparable workloads.
 - [ ] Select and pin an upstream engine.
-- [ ] Establish codebase, tests, deterministic runner and private prototype.
+- [x] Establish codebase, deterministic runner and initial private prototype (observer browser execution pending).
 - [ ] Creature design and final branding/availability checks.
 - [ ] Hosting evaluation and canonical shared-world implementation.
 - [ ] Public website, Instagram page, content pipeline and audience tests.
 
-No simulation code, benchmarks, deployment, experimental outcomes or public launch are claimed.
+Development branch `genesis-prototype` now contains a runnable prototype. See `genesis/GENESIS.md` and `genesis/pilot.json`. No public deployment or adaptation finding is claimed.
 
 ## Decisions recorded
 
@@ -61,3 +61,11 @@ Keep this file current at the end of every substantive development session. Log 
 
 ### 2026-12-09 — Planning
 Consolidated the project specification, staged roadmap, preliminary repository inventory, benchmark plan and current status. All engineering work remains pending. The next milestone is evidence-based engine selection.
+
+
+### 2026-12-09 — Genesis prototype
+- Verified MIT licence files for Primordia, LittleWorld and LifeSim; audited LittleWorld core at `8ed99778907f009e20a72756765ec24480e6696c` and provisionally selected it. Direct git clone is blocked by DNS in the available container; comparable benchmarks of all three remain outstanding.
+- Adapted and attributed the upstream engine in `genesis/engine.mjs`. Fixed initial grid state and checkpoint counters, disabled silent reseeding, exposed mutation control, retained terminal lineage records. No novel behavioural result claimed.
+- Executed 9 checks in the JS tool runtime, all passed. Seed 42, 600 ticks: 100 founders, 94 alive, 5 descendant births, max generation 1. Exact evidence: `genesis/pilot.json`.
+- Added headless CSV/JSON experiment runner and local Canvas observer with organism selection, follow view, speed/pause and checkpoint export. Observer script parsed but browser interaction and Node CLI have not been executed.
+- Next: run Node tests and browser smoke test; compare multi-seed evolving/frozen populations; audit energy/action ordering; improve creature identity, then design authoritative persistent server. Main branch remains untouched.
