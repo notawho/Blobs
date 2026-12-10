@@ -1,0 +1,3 @@
+{"name":"LifeSim","seed":1,"start":100,"avg":104,"end":85,"p95ms":1.374,"bytes":315028,"match":false,"diff":["nextId","rng","totals","hotspots","plants","meats","species","creatures","records","stats"]}
+{"name":"LifeSim","seed":2,"start":100,"avg":82,"end":53,"p95ms":0.868,"bytes":336173,"match":false,"diff":["nextId","rng","lastSkill","totals","hotspots","plants","meats","species","creatures","records","stats","geneBank"]}
+{"name":"LifeSim","seed":3,"start":100,"avg":96,"end":64,"p95ms":1.082,"bytes":304648,"match":false,"diff":["nextId","rng","lastSkill","totals","hotspots","plants","meats","species","creatures","records","stats"]}

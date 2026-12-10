@@ -1,7 +1,7 @@
 # Blobs — Research and engineering evaluation
 
 Version: 0.1 | 2026-12-09
-This is a preliminary research inventory from planning discussions, not a source-code audit or empirical benchmark. Repository availability, licences, reported features and upstream revisions must be rechecked directly before copying or integrating code. No engine has been selected.
+The original inventory below is historical. See [measured results and engine selection](research/README.md) for the December 10 update.
 
 ## Candidate engines (evaluate in this order)
 
@@ -83,4 +83,4 @@ Log births, deaths, population changes, significant heritable traits, resource c
 
 ## Benchmark results
 
-Not started. Append dated findings with exact revisions, commands, measurements and evidence. Do not replace this status with inferred results from README claims.
+Initial figures in [research/results](research/results). Append dated findings with exact revisions, commands, measurements and evidence. Do not replace this status with inferred results from README claims.

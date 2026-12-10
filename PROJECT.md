@@ -1,6 +1,6 @@
 # Blobs — Project specification
 
-Version: 0.1 | 2026-12-09 | Status: planning
+Version 0.2 | 2026-12-10 | [Local prototype](README.md)
 Blobs is a working name; final branding is undecided.
 
 ## Vision
@@ -53,7 +53,7 @@ Begin with fixed-topology neural networks and simple mutation; compare random in
 
 A world has a run ID, simulation tick, configuration, RNG state, resources, organisms, history and intervention queue. Population extinction is a real possibility: preserve the record, explain what happened, and explicitly identify any restarted experiment. No silent resets.
 
-## Architecture (proposed, not yet benchmarked)
+## Target architecture (see README for current scope)
 
 - One licensed, CPU-friendly JavaScript/TypeScript engine, selected from the candidates in RESEARCH.md.
 - Headless simulation core separated from rendering and I/O; seeded randomness and fixed simulation steps where practical.

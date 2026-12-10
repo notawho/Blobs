@@ -1,0 +1,11 @@
+{
+  "name":"blobs",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24"},
+  "scripts":{
+    "dev":"node apps/server/main.ts",
+    "test":"node --test tests/*.test.ts",
+    "experiment":"node research/fork.mjs"
+  }
+}

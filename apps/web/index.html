@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blobs · Field notebook</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f6ef;color:#163835;margin:0 auto;padding:3vw 5vw;max-width:1190px;font:16px system-ui}
+header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}
+h1{font:600 clamp(36px,5vw,60px) Georgia;letter-spacing:-2px;margin:0}
+small{font:600 12px monospace;letter-spacing:1px}
+nav{margin:16px 0}button{cursor:pointer;color:inherit;font:600 14px system-ui;padding:10px 15px;border:1px solid #c2ccc4;border-radius:30px;background:transparent}
+button:hover,#play{color:white;background:#19443d}canvas{background:#102f30;display:block;width:100%;border-radius:22px;cursor:crosshair}
+output{font:14px monospace;margin-left:auto}footer{padding:16px 0}p{margin:0;color:#41605b;line-height:1.5}
+@media(max-width:680px){output{margin:0;width:100%}button{padding:9px 12px}body{padding-top:24px}small{font-size:10px}}
+</style>
+<header><h1>Blobs</h1><small>FIELD NOTEBOOK &nbsp; 01 / LOCAL</small></header>
+<nav><button id="play">Pause</button><button id="step">+1 tick</button><button id="reset">Reset seed 1</button><output>Connecting…</output></nav>
+<canvas width="1600" height="1000" aria-label="Living families. Tap a creature to highlight its family."></canvas>
+<footer><p id="family">Tap a Blob to follow its family.</p><button id="clear">Show all</button></footer>
+<p>Try pausing, then advance one tick. The tiny specks are food. Relatives share a colour. Reset rewinds the whole local world.</p>
+<script type="module">
+const $=s=>document.querySelector(s)
+const canvas=$('canvas'), ctx=canvas.getContext('2d')
+let world, selected=null, sequence=0
+function draw(){
+  if(!world)return
+  const {width,height,blobs,food,births,deaths,tick,paused}=world
+  $('#play').textContent=paused?'Play':'Pause'
+  $('output').textContent='Tick '+tick+' · '+blobs.length+' alive · '+births+' born · '+deaths+' died'
+  ctx.clearRect(0,0,width,height)
+  ctx.fillStyle='#88b59a'
+  for(const [x,y] of food)ctx.fillRect(x-2,y-2,4,4)
+  let count=0
+  function dot(x,y,r,color){
+    ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()
+  }
+  for(const {family,x,y,r} of blobs){
+    const active=selected===family
+    if(active){count++;dot(x,y,r+11,'#fff6cd')}
+    ctx.globalAlpha=selected===null||active?1:0.18
+    dot(x,y,r+6,'hsl('+family*137.5+' 75% 74%)')
+    for(const s of [-1,1])dot(x+s*4,y-1,2.2,'#142c33')
+    ctx.globalAlpha=1
+  }
+  $('#family').textContent=selected===null?'Tap a Blob to follow its family.':'Family '+selected+' · '+(count?count+' living':'extinct')
+}
+async function request(action){
+  const id=++sequence
+  try {
+    const res=await fetch('/'+action,action==='frame'?{}:{method:'POST',headers:{'x-blobs':'local'}})
+    if(!res.ok)throw Error()
+    const data=await res.json()
+    if(id===sequence){world=data;draw()}
+  }catch{if(id===sequence)$('output').textContent='Disconnected · retrying'}
+}
+canvas.onclick=e=>{
+  if(!world)return
+  const d=c=>Math.hypot(c.x-e.offsetX*canvas.width/canvas.clientWidth,c.y-e.offsetY*canvas.height/canvas.clientHeight)
+  const nearest=world.blobs.toSorted((a,b)=>d(a)-d(b))[0]
+  if(nearest&&d(nearest)<45){selected=nearest.family;draw()}
+}
+$('#clear').onclick=()=>{selected=null;draw()}
+$('#play').onclick=()=>request(world?.paused?'play':'pause')
+$('#step').onclick=()=>request('step')
+$('#reset').onclick=()=>{selected=null;request('reset')}
+async function poll(){await request('frame');setTimeout(poll,150)}
+poll()
+</script></html>

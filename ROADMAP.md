@@ -1,16 +1,16 @@
 # Blobs — Development roadmap
 
-Version: 0.1 | 2026-12-09
-Milestone-based, not calendar-based. No implementation or benchmark has yet been completed. Complete one phase before expanding scope. This project is independent of other AI projects.
+Version 0.2 | 2026-12-10
+Milestone-based, not calendar-based. The [first prototype](README.md) runs locally. Longer performance tests are pending. Complete one phase before expanding scope. This project is independent of other AI projects.
 
-## Phase 0 — Engine selection (next)
+## Phase 0 — Engine selection (initial decision made)
 
 - [ ] Inspect Primordia, LittleWorld and LifeSim source, licence, dependencies, installation steps and architecture.
-- [ ] Run each viable engine locally in a reproducible environment.
-- [ ] Determine whether headless execution, seeded randomness, state serialization, mutation and ancestry exist.
+- [x] Run each viable engine locally in a reproducible environment.
+- [x] Determine whether headless execution, seeded randomness, state serialization, mutation and ancestry exist.
 - [ ] Benchmark comparable population sizes and tick throughput, CPU/RAM, replay/recovery and integration effort.
-- [ ] Record results and select one foundation with an explicit decision rationale and attribution plan.
-- [ ] Establish a minimal test harness and a pinned upstream revision.
+- [x] Record results and select one foundation with an explicit decision rationale and attribution plan.
+- [x] Establish a minimal test harness and a pinned upstream revision.
 
 **Gate:** one licensed, runnable engine selected from measured results, or a documented reason to use a small custom core instead.
 
